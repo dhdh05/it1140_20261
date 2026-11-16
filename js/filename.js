@@ -29,20 +29,20 @@
       var row = document.createElement("div"); row.className = "row";
       var ic = document.createElement("span"); ic.className = "ficon " + pair[0]; ic.textContent = pair[0] === "doc" ? "DOC" : pair[0].toUpperCase();
       var t = document.createElement("span"); t.className = "mono"; t.textContent = n;
-      var b = document.createElement("button"); b.type = "button"; b.textContent = "Sao chép";
-      b.addEventListener("click", function () {
-        var done = function () { b.textContent = "Đã chép"; setTimeout(function () { b.textContent = "Sao chép"; }, 1400); };
-        var fallback = function () {
-          var r = document.createRange(); r.selectNodeContents(t);
-          var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-          b.textContent = "Đã chọn, nhấn Ctrl+C";
-          setTimeout(function () { b.textContent = "Sao chép"; }, 2000);
-        };
-        try { navigator.clipboard.writeText(n).then(done, fallback); } catch (e) { fallback(); }
-      });
-      row.appendChild(ic); row.appendChild(t); row.appendChild(b); out.appendChild(row);
+      row.appendChild(ic); row.appendChild(t); out.appendChild(row);
     });
   }
+  // Chặn sao chép/cắt tên file đã tạo (chỉ trong #out, ô nhập vẫn dùng bình thường)
+  function inOut(e) { var n = e.target; if (n && n.nodeType !== 1) n = n.parentNode; return !!(n && out.contains(n)); }
+  ["copy", "cut", "contextmenu", "selectstart", "dragstart"].forEach(function (type) {
+    document.addEventListener(type, function (e) {
+      if (inOut(e)) { e.preventDefault(); return; }
+      if (type === "copy" || type === "cut") {
+        var sel = window.getSelection();
+        if (sel && sel.rangeCount && sel.containsNode(out, true) && !(document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))) e.preventDefault();
+      }
+    });
+  });
   ids.forEach(function (id) { el[id].addEventListener("input", render); });
   render();
 })();

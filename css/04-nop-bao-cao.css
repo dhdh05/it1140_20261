@@ -34,8 +34,7 @@ code { font-size: .86em; background: var(--panel); border-radius: 4px; padding: 
 .row { display: flex; align-items: center; gap: 10px; background: var(--panel); border-radius: 7px; padding: 6px 6px 6px 8px; min-width: 0; }
 .row .ficon { width: 26px; height: 30px; font-size: 8px; padding-bottom: 4px; border-radius: 2px 7px 2px 2px; }
 .row .mono { flex: 1; min-width: 0; font-size: 13.5px; overflow-wrap: anywhere; }
-.row button { font: inherit; font-size: 13px; font-weight: 600; color: var(--accent); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 5px 11px; cursor: pointer; flex: none; }
-.row button:hover { border-color: var(--accent); }
+.out, .out .row, .out .mono { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 
 figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
 .shot { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; box-shadow: 0 4px 16px rgba(20, 40, 80, .06); }

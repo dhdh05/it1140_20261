@@ -7,6 +7,9 @@ document.addEventListener("partials:ready", function () {
   var BUCKET = ["Dưới 5", "5 – dưới 7", "7 – dưới 8,5", "8,5 – dưới 9,5", "Từ 9,5"];
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function pct(a, b) { return b ? Math.round(a * 100 / b) : 0; }
+  // Mã lớp chỉ giữ số đầu và số cuối.
+  var TEN = { "1": "7xxxx2", "2": "7xxxx7", "3": "7xxxx2", "4": "7xxxx7" };
+  function ten(l) { return TEN[l] || "Lớp " + l; }
   function num(x) { return String(x).replace(".", ","); }
   $("dg-date").textContent = D.cap_nhat;
 
@@ -37,11 +40,11 @@ document.addEventListener("partials:ready", function () {
       }).join("") + "</ol></section>";
     // bảng nhiệt theo lớp
     h += '<section class="dg-card"><h3>Theo từng lớp</h3><p class="dg-sub">% bài nộp của lớp mắc lỗi. Ô càng đậm, lỗi càng phổ biến ở lớp đó.</p><div class="dg-scroll"><table class="dg-heat"><thead><tr><th scope="col">Lỗi</th>' +
-      lops.map(function (l) { return '<th scope="col">Lớp ' + l + "</th>"; }).join("") + "</tr></thead><tbody>" +
+      lops.map(function (l) { return '<th scope="col">' + ten(l) + "</th>"; }).join("") + "</tr></thead><tbody>" +
       loi.map(function (x) {
         return '<tr><th scope="row">' + esc(x.c.ten) + "</th>" + lops.map(function (l) {
           var n = L[l].loi[x.c.id] || 0, p = pct(n, L[l].da_nop), lv = p === 0 ? 0 : p < 10 ? 1 : p < 25 ? 2 : p < 50 ? 3 : 4;
-          return '<td class="h' + lv + '" title="Lớp ' + l + ": " + n + "/" + L[l].da_nop + ' bài">' + (n ? p + "%" : "–") + "</td>";
+          return '<td class="h' + lv + '" title="' + ten(l) + ": " + n + "/" + L[l].da_nop + ' bài">' + (n ? p + "%" : "–") + "</td>";
         }).join("") + "</tr>";
       }).join("") +
       '<tr class="dg-tot"><th scope="row">Đã nộp / sĩ số</th>' + lops.map(function (l) { return "<td>" + L[l].da_nop + "/" + L[l].si_so + "</td>"; }).join("") + "</tr>" +

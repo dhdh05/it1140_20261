@@ -1,39 +1,41 @@
 # Thực hành IT1140 (kỳ 20261)
 
-Trang tĩnh: nội quy lớp học, hướng dẫn nộp báo cáo thực hành và công cụ tính điểm.
+Trang tĩnh: nội quy lớp học, hướng dẫn nộp báo cáo thực hành, giải bài thực hành buổi 3–5, tài liệu tham khảo. Trang admin có code mẫu và công cụ tính điểm.
 
 ```
-index.html        khung trang: tiêu đề, thanh tab, chân trang
+index.html        trang công khai cho sinh viên: 01 Nội quy, 02 Nộp báo cáo, 03 Giải bài thực hành, 04 Tham khảo
+admin/index.html  trang GV/TA (khoá bằng Cloudflare Access): thêm bước 6 code mẫu + test và tab Chấm điểm
 sections/         nội dung từng phần, mỗi phần một file
-  noi-quy.html                 tab 01 Nội quy lớp học
-  nop-bao-cao/0-tong-quan.html tab 02: phần mở đầu + 2 file cần nộp
-  nop-bao-cao/1-...6-...html   tab 02: từng bước 1 → 6
-  cham-diem.html               tab 03 Chấm điểm
+  noi-quy.html                 tab Nội quy lớp học
+  nop-bao-cao/0-...6-...html   tab Nộp báo cáo
+  giai-bai.html                tab Giải bài thực hành (khung, nội dung lấy từ js/giai-bai/bth0x.js)
+  tham-khao.html               tab Tham khảo (web, khoá học Python)
 css/              giao diện, nạp theo thứ tự 01 → 07
-  01-base.css         biến màu, font, kiểu chữ chung
-  02-hero-tabs.css    đầu trang, thanh tab
-  03-noi-quy.css      tab Nội quy
-  04-nop-bao-cao.css  tab Nộp báo cáo (thẻ file, các bước, khung code, công cụ tạo tên, chấm điểm)
-  05-theme.css        điện thoại, giao diện sáng tương phản cao, chế độ tối
-  06-polish.css       làm đẹp thêm, khung code cuộn ngang
-  07-cham-diem.css    tab Chấm điểm
+  07-giai-bai.css     tab Giải bài, sơ đồ khối, tab Tham khảo
 js/greeting.js    lời chào theo giờ + lời chúc
-js/tabs.js        chuyển tab Nội quy / Nộp báo cáo / Chấm điểm
+js/tabs.js        chuyển tab (dùng chung cho trang công khai và admin)
 js/include.js     ghép các file trong sections/ vào trang
 js/filename.js    công cụ tạo tên file chuẩn
-js/cham-diem/data.js   các lỗi trừ điểm, bài tự luyện từng buổi, thang điểm mặc định
-js/cham-diem/score.js  công thức tính điểm
-js/cham-diem/app.js    giao diện tab Chấm điểm, copy, phím Esc để chấm bài tiếp theo
-img/              ảnh minh họa (header, footer, Thonny, hệ thống)
+js/giai-bai/app.js      hiển thị bài giải (bước 1–5; bước 6 chỉ khi có dữ liệu admin)
+js/giai-bai/bth0x.js    dữ liệu công khai buổi 3, 4, 5: đề, input/output, ý tưởng, mã giả, hàm. KHÔNG có code.
+img/so-do/        sơ đồ khối (SVG) từng bài
+img/ket-qua/      ảnh kết quả mong đợi buổi 5
+admin/            CHỈ GV/TA
+  sections/cham-diem.html, css/07-cham-diem.css, js/cham-diem/*   công cụ chấm điểm
+  js/giai-bai/code-bth0x.js   code mẫu + test case từng bài
+_headers          admin/ không cho máy tìm kiếm lưu, không cache
+robots.txt        chặn máy tìm kiếm vào /admin/
 ```
 
-Sửa nội dung: mở file tương ứng trong `sections/`, tìm đoạn chữ cần sửa. Thêm bước mới: tạo file trong `sections/nop-bao-cao/` rồi thêm một dòng `data-include` trong `index.html`.
+Sửa nội dung: mở file tương ứng trong `sections/`, tìm đoạn chữ cần sửa. Thêm bước mới: tạo file trong `sections/nop-bao-cao/` rồi thêm một dòng `data-include` trong `index.html` (và `admin/index.html` nếu muốn admin cũng thấy).
 
-Chạy thử trên máy: trang ghép nội dung bằng `fetch`, nên không mở trực tiếp file `index.html` được. Chạy `python -m http.server` trong thư mục này rồi mở http://localhost:8000.
+Chạy thử trên máy: trang ghép nội dung bằng `fetch`, nên không mở trực tiếp file `index.html` được. Chạy `python -m http.server` trong thư mục này rồi mở http://localhost:8000 (admin: http://localhost:8000/admin/).
 
-Tab 03 Chấm điểm là công cụ tính điểm dành cho GV/TA, cần mật khẩu để mở.
+Bảo mật code mẫu: code mẫu chỉ nằm trong `admin/`. Thư mục này được khoá bằng Cloudflare Access (đăng nhập bằng mã OTP gửi về email), nên công cụ chấm điểm không còn mật khẩu riêng. Repo GitHub phải để **Private**, nếu không ai cũng đọc được code trong `admin/` trên GitHub.
 
-Sửa mức trừ điểm: sửa cả bảng trong `sections/nop-bao-cao/5-tieu-chi-cham-diem.html` và `js/cham-diem/data.js`.
+Sửa mức trừ điểm: sửa cả bảng trong `sections/nop-bao-cao/5-tieu-chi-cham-diem.html` và `admin/js/cham-diem/data.js`.
+
+Sửa bài giải: sửa trực tiếp `js/giai-bai/bth0x.js` (công khai) hoặc `admin/js/giai-bai/code-bth0x.js` (code mẫu). Sơ đồ khối là file SVG trong `img/so-do/`.
 
 Ngày cập nhật nằm ở cuối `index.html`.
 

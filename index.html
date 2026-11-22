@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Thực hành IT1140</title>
-  <meta name="description" content="Nội quy lớp học và hướng dẫn nộp báo cáo thực hành IT1140 - Tin học đại cương, kỳ 20261.">
+  <meta name="description" content="Nội quy lớp học, hướng dẫn nộp báo cáo, giải bài thực hành từng bước và tài liệu tham khảo IT1140 - Tin học đại cương, kỳ 20261.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f4fb8'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'%3EPy%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="css/04-nop-bao-cao.css">
   <link rel="stylesheet" href="css/05-theme.css">
   <link rel="stylesheet" href="css/06-polish.css">
-  <link rel="stylesheet" href="css/07-cham-diem.css">
+  <link rel="stylesheet" href="css/07-giai-bai.css">
 </head>
 <body>
 <header class="hero gutter">
@@ -24,7 +24,7 @@
       <p class="greet" id="greet" aria-live="polite"><b id="greet-h">Hello!</b> <span id="greet-w">Have a productive lab session.</span></p>
       <div class="kicker">IT1140 · Tin học đại cương · 2026.1</div>
       <h1>Thực hành <span>IT1140</span></h1>
-      <p>Nội quy phòng thực hành và cách nộp báo cáo sau mỗi buổi thực hành. Đọc kỹ trước buổi học đầu tiên.</p>
+      <p>Nội quy phòng thực hành, cách nộp báo cáo, lời giải từng bước các bài thực hành và tài liệu tự học. Đọc kỹ trước buổi học đầu tiên.</p>
     </div>
     <aside class="facts" aria-label="Tóm tắt nhanh">
       <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span><p><b>2 file mỗi buổi thực hành</b><span>Báo cáo .pdf và thư mục .zip</span></p></div>
@@ -38,7 +38,8 @@
     <nav class="tabs" role="tablist" aria-label="Nội dung">
       <button type="button" role="tab" id="t-noi-quy" aria-controls="p-noi-quy" data-tab="noi-quy"><span class="tn">01</span>Nội quy lớp học</button>
       <button type="button" role="tab" id="t-nop-bao-cao" aria-controls="p-nop-bao-cao" data-tab="nop-bao-cao"><span class="tn">02</span>Nộp báo cáo</button>
-      <button type="button" role="tab" id="t-cham-diem" aria-controls="p-cham-diem" data-tab="cham-diem"><span class="tn">03</span>Chấm điểm</button>
+      <button type="button" role="tab" id="t-giai-bai" aria-controls="p-giai-bai" data-tab="giai-bai"><span class="tn">03</span>Giải bài thực hành</button>
+      <button type="button" role="tab" id="t-tham-khao" aria-controls="p-tham-khao" data-tab="tham-khao"><span class="tn">04</span>Tham khảo</button>
     </nav>
   </div>
 </div>
@@ -65,20 +66,25 @@
       </div>
     </div>
 
-    <!-- ================= CHẤM ĐIỂM ================= -->
-    <div class="panel" role="tabpanel" id="p-cham-diem" aria-labelledby="t-cham-diem" hidden>
-      <div data-include="sections/cham-diem.html"></div>
+    <!-- ================= GIẢI BÀI ================= -->
+    <div class="panel" role="tabpanel" id="p-giai-bai" aria-labelledby="t-giai-bai" hidden>
+      <div data-include="sections/giai-bai.html"></div>
+    </div>
+    <!-- ================= THAM KHẢO ================= -->
+    <div class="panel" role="tabpanel" id="p-tham-khao" aria-labelledby="t-tham-khao" hidden>
+      <div data-include="sections/tham-khao.html"></div>
     </div>
 
   </div>
 </main>
-<footer class="end gutter"><div class="col foot"><span>IT1140 · Tin học đại cương</span><span>Cập nhật: <time datetime="2026-11-16">16/11/2026</time></span></div></footer>
+<footer class="end gutter"><div class="col foot"><span>IT1140 · Tin học đại cương</span><span>Cập nhật: <time datetime="2026-11-23">23/11/2026</time></span></div></footer>
 
 <script src="js/greeting.js"></script>
 <script src="js/tabs.js"></script>
-<script src="js/cham-diem/data.js"></script>
-<script src="js/cham-diem/score.js"></script>
-<script src="js/cham-diem/app.js"></script>
+<script src="js/giai-bai/bth03.js"></script>
+<script src="js/giai-bai/bth04.js"></script>
+<script src="js/giai-bai/bth05.js"></script>
+<script src="js/giai-bai/app.js"></script>
 <script src="js/include.js"></script>
 </body>
 </html>

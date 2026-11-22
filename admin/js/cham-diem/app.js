@@ -1,24 +1,9 @@
 /* Tab Chấm điểm: tick lỗi + bài tự luyện → ra điểm, copy điểm/phản hồi dán vào Teams.
-   Chạy sau khi js/include.js ghép xong sections/cham-diem.html. */
+   Chạy sau khi js/include.js ghép xong admin/sections/cham-diem.html. */
 document.addEventListener("partials:ready", () => {
   const $ = id => document.getElementById(id);
   if (!$("p-cham-diem")) return;
-  /* ---------- khoá tab: so mã băm SHA-256 của chuỗi nhập ---------- */
-  const LOCK = "1a0f564ddc6039457b2fb26b3d6a316c15eba20a886449847c3210c35821a693";
-  const UKEY = "it1140-cd-open";
-  const sha256 = async t => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))]
-    .map(b => b.toString(16).padStart(2, "0")).join("");
-  function unlock() { $("cd-lock").hidden = true; $("cd-body").hidden = false; }
-  try { if (sessionStorage.getItem(UKEY) === LOCK) unlock(); } catch (e) {}
-  $("cd-lock").addEventListener("submit", async e => {
-    e.preventDefault();
-    let ok = false;
-    try { ok = (await sha256($("cd-pass").value)) === LOCK; } catch (err) {}
-    $("cd-pass").value = "";
-    if (!ok) { $("cd-lock-err").hidden = false; return; }
-    try { sessionStorage.setItem(UKEY, LOCK); } catch (err) {}
-    unlock();
-  });
+  /* Tab nằm trong /admin/ (đã khoá bằng Cloudflare Access) nên không cần mật khẩu riêng */
 
   const num = x => String(Math.round(x * 100) / 100);
   const SKEY = "it1140-tinhdiem-settings";

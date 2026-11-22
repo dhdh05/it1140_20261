@@ -1,7 +1,8 @@
-// Chuyển tab Nội quy / Nộp báo cáo / Chấm điểm (hỗ trợ #noi-quy, #nop-bao-cao, #cham-diem)
+// Chuyển tab theo nút trên thanh tab và theo địa chỉ #ten-tab (vd. #giai-bai, #giai-bai/3.1)
 (function () {
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs [role="tab"]'));
   function show(name, focus) {
+    name = String(name || "").split("/")[0];
     if (!tabs.some(function (t) { return t.dataset.tab === name; })) name = "noi-quy";
     tabs.forEach(function (t) {
       var on = t.dataset.tab === name;
@@ -14,7 +15,7 @@
   tabs.forEach(function (t, i) {
     t.addEventListener("click", function () {
       show(t.dataset.tab);
-      try { history.replaceState(null, "", "#" + t.dataset.tab); } catch (e) {}
+      try { history.replaceState(null, "", location.pathname + location.search + "#" + t.dataset.tab); } catch (e) {}
     });
     t.addEventListener("keydown", function (e) {
       if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;

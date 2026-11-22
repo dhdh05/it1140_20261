@@ -1,18 +1,10 @@
-<!-- Tab 3: Chấm điểm (máy tính điểm cho TA). Logic ở js/cham-diem/, giao diện ở css/07-cham-diem.css -->
+<!-- Tab 04 (chỉ trang admin): Chấm điểm. Logic ở admin/js/cham-diem/, giao diện ở admin/css/07-cham-diem.css -->
   <div class="sec-head">
     <div class="eyebrow">Dành cho GV/TA · BTH01–BTH04</div>
     <h2>Tính điểm báo cáo</h2>
     <p>Chọn buổi, tick lỗi và bài tự luyện, rồi copy điểm và phản hồi dán vào Teams. Không lưu dữ liệu sinh viên.</p>
   </div>
-  <form class="cd-lock" id="cd-lock" autocomplete="off">
-    <label for="cd-pass">Nhập mật khẩu để mở</label>
-    <div class="cd-lock-row">
-      <input type="password" id="cd-pass" autocomplete="off">
-      <button type="submit" class="cd-btn primary">Mở</button>
-    </div>
-    <p class="cd-lock-err" id="cd-lock-err" hidden>Sai mật khẩu.</p>
-  </form>
-  <div id="cd-body" hidden>
+  <div id="cd-body">
   <nav class="cd-tabs" id="cd-tabs" aria-label="Chọn buổi"></nav>
   <div class="cd-layout">
     <div class="cd-main">

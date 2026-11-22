@@ -9,6 +9,8 @@
       t.setAttribute("aria-selected", on ? "true" : "false");
       t.tabIndex = on ? 0 : -1;
       document.getElementById("p-" + t.dataset.tab).hidden = !on;
+      var m = document.querySelector('.minibar [data-go="' + t.dataset.tab + '"]');
+      if (m) m.setAttribute("aria-current", on ? "true" : "false");
       if (on && focus) t.focus();
     });
   }
@@ -25,4 +27,17 @@
   });
   show((location.hash || "").slice(1));
   window.addEventListener("hashchange", function () { show(location.hash.slice(1)); });
+  // Thanh chuyển nhanh: hiện khi đã cuộn qua các ô lớn
+  var bar = document.querySelector(".minibar"), tiles = document.querySelector(".tilebar");
+  if (bar && tiles) {
+    bar.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-go]"); if (!b) return;
+      var t = document.querySelector('.tabs [data-tab="' + b.dataset.go + '"]'); if (t) t.click();
+      var top = tiles.getBoundingClientRect().bottom + window.scrollY - 8;
+      if (window.scrollY > top) window.scrollTo({ top: top, behavior: "smooth" });
+    });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (en) {
+      document.body.classList.toggle("mini-on", !en[0].isIntersecting && en[0].boundingClientRect.top < 0);
+    }).observe(tiles);
+  }
 })();

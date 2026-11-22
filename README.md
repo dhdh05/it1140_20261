@@ -3,21 +3,25 @@
 Trang tĩnh: nội quy lớp học, hướng dẫn nộp báo cáo thực hành, giải bài thực hành buổi 3–5, tài liệu tham khảo. Trang admin có code mẫu và công cụ tính điểm.
 
 ```
-index.html        trang công khai cho sinh viên: 01 Nội quy, 02 Nộp báo cáo, 03 Giải bài thực hành, 04 Tham khảo
-admin/index.html  trang GV/TA (nút Admin ở góc trang chính, cần mật khẩu): thêm bước 6 code mẫu + test và tab Chấm điểm
+index.html        trang công khai cho sinh viên: các ô Nội quy, Nộp báo cáo, Giải bài, Đánh giá, Tham khảo
+admin/index.html  trang GV/TA (không có link trên trang chính, gõ thẳng /admin/, cần mật khẩu): thêm bước 6 code mẫu + test và tab Chấm điểm
 sections/         nội dung từng phần, mỗi phần một file
   noi-quy.html                 tab Nội quy lớp học
   nop-bao-cao/0-...6-...html   tab Nộp báo cáo
   giai-bai.html                tab Giải bài thực hành (khung, nội dung lấy từ js/giai-bai/bth0x.js)
+  danh-gia.html                tab Đánh giá (lỗi hay gặp từng buổi, 4 lớp)
   tham-khao.html               tab Tham khảo (web, khoá học Python)
 css/              giao diện, nạp theo thứ tự 01 → 07
   07-giai-bai.css     tab Giải bài, sơ đồ khối, tab Tham khảo
+  08-bach-khoa.css    giao diện Bách Khoa (đầu trang đỏ, ô lớn), Giải bài kiểu Jupyter, tab Đánh giá
 js/greeting.js    lời chào theo giờ + lời chúc
 js/tabs.js        chuyển tab (dùng chung cho trang công khai và admin)
 js/include.js     ghép các file trong sections/ vào trang
 js/filename.js    công cụ tạo tên file chuẩn
 js/giai-bai/app.js      hiển thị bài giải (bước 1–5; bước 6 chỉ khi có dữ liệu admin)
 js/giai-bai/bth0x.js    dữ liệu công khai buổi 3, 4, 5: đề, input/output, ý tưởng, mã giả, hàm. KHÔNG có code.
+js/danh-gia/data.js     số liệu tab Đánh giá (chỉ số đếm gộp, không có tên SV), sinh bằng danh_gia.py từ bảng điểm
+js/danh-gia/app.js      dựng dashboard Đánh giá
 img/so-do/        sơ đồ khối (SVG) từng bài
 img/ket-qua/      ảnh kết quả mong đợi buổi 5
 admin/            CHỈ GV/TA

@@ -16,16 +16,16 @@
   <link rel="stylesheet" href="css/05-theme.css">
   <link rel="stylesheet" href="css/06-polish.css">
   <link rel="stylesheet" href="css/07-giai-bai.css">
+  <link rel="stylesheet" href="css/08-bach-khoa.css">
 </head>
 <body>
 <header class="hero gutter">
-  <a class="admin-link" href="admin/" title="Trang GV/TA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Admin</a>
   <div class="col hero-grid">
     <div>
       <p class="greet" id="greet" aria-live="polite"><b id="greet-h">Hello!</b> <span id="greet-w">Have a productive lab session.</span></p>
-      <div class="kicker">IT1140 · Tin học đại cương · 2026.1</div>
-      <h1>Thực hành <span>IT1140</span></h1>
-      <p>Nội quy phòng thực hành, cách nộp báo cáo, lời giải từng bước các bài thực hành và tài liệu tự học. Đọc kỹ trước buổi học đầu tiên.</p>
+      <div class="kicker">ĐẠI HỌC BÁCH KHOA HÀ NỘI · IT1140 · 2026.1</div>
+      <h1>Thực hành Tin học đại cương</h1>
+      <p>Nội quy phòng thực hành, cách nộp báo cáo, lời giải từng bước, đánh giá chung các buổi và tài liệu tự học. Đọc kỹ trước buổi học đầu tiên.</p>
     </div>
     <aside class="facts" aria-label="Tóm tắt nhanh">
       <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span><p><b>2 file mỗi buổi thực hành</b><span>Báo cáo .pdf và thư mục .zip</span></p></div>
@@ -34,16 +34,18 @@
     </aside>
   </div>
 </header>
-<div class="tabbar gutter">
+<div class="tilebar gutter">
   <div class="col">
-    <nav class="tabs" role="tablist" aria-label="Nội dung">
-      <button type="button" role="tab" id="t-noi-quy" aria-controls="p-noi-quy" data-tab="noi-quy"><span class="tn">01</span>Nội quy lớp học</button>
-      <button type="button" role="tab" id="t-nop-bao-cao" aria-controls="p-nop-bao-cao" data-tab="nop-bao-cao"><span class="tn">02</span>Nộp báo cáo</button>
-      <button type="button" role="tab" id="t-giai-bai" aria-controls="p-giai-bai" data-tab="giai-bai"><span class="tn">03</span>Giải bài thực hành</button>
-      <button type="button" role="tab" id="t-tham-khao" aria-controls="p-tham-khao" data-tab="tham-khao"><span class="tn">04</span>Tham khảo</button>
+    <nav class="tabs tiles" role="tablist" aria-label="Nội dung">
+      <button type="button" role="tab" id="t-noi-quy" aria-controls="p-noi-quy" data-tab="noi-quy"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg></span><b>Nội quy</b><span class="td">Quy định trước, trong và sau buổi học</span></button>
+      <button type="button" role="tab" id="t-nop-bao-cao" aria-controls="p-nop-bao-cao" data-tab="nop-bao-cao"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M5 15v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4"/></svg></span><b>Nộp báo cáo</b><span class="td">Đặt tên file, cấu trúc .zip, tiêu chí chấm</span></button>
+      <button type="button" role="tab" id="t-giai-bai" aria-controls="p-giai-bai" data-tab="giai-bai"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 10l2 2-2 2M12 14h4"/></svg></span><b>Giải bài</b><span class="td">Buổi 3–5 giải từng bước kiểu notebook</span></button>
+      <button type="button" role="tab" id="t-danh-gia" aria-controls="p-danh-gia" data-tab="danh-gia"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><rect x="6" y="11" width="3" height="7" rx="1"/><rect x="11" y="6" width="3" height="12" rx="1"/><rect x="16" y="13" width="3" height="5" rx="1"/></svg></span><b>Đánh giá</b><span class="td">Lỗi hay gặp từng buổi, 4 lớp</span></button>
+      <button type="button" role="tab" id="t-tham-khao" aria-controls="p-tham-khao" data-tab="tham-khao"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg></span><b>Tham khảo</b><span class="td">Web, khoá học Python miễn phí</span></button>
     </nav>
   </div>
 </div>
+<nav class="minibar gutter" aria-label="Chuyển nhanh"><div class="col"><span class="mb-logo">IT1140</span><button type="button" data-go="noi-quy">Nội quy</button><button type="button" data-go="nop-bao-cao">Nộp báo cáo</button><button type="button" data-go="giai-bai">Giải bài</button><button type="button" data-go="danh-gia">Đánh giá</button><button type="button" data-go="tham-khao">Tham khảo</button></div></nav>
 
 <main class="gutter">
   <div class="col">
@@ -71,6 +73,10 @@
     <div class="panel" role="tabpanel" id="p-giai-bai" aria-labelledby="t-giai-bai" hidden>
       <div data-include="sections/giai-bai.html"></div>
     </div>
+    <!-- ================= ĐÁNH GIÁ ================= -->
+    <div class="panel" role="tabpanel" id="p-danh-gia" aria-labelledby="t-danh-gia" hidden>
+      <div data-include="sections/danh-gia.html"></div>
+    </div>
     <!-- ================= THAM KHẢO ================= -->
     <div class="panel" role="tabpanel" id="p-tham-khao" aria-labelledby="t-tham-khao" hidden>
       <div data-include="sections/tham-khao.html"></div>
@@ -86,6 +92,8 @@
 <script src="js/giai-bai/bth04.js"></script>
 <script src="js/giai-bai/bth05.js"></script>
 <script src="js/giai-bai/app.js"></script>
+<script src="js/danh-gia/data.js"></script>
+<script src="js/danh-gia/app.js"></script>
 <script src="js/include.js"></script>
 </body>
 </html>

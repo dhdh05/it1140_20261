@@ -59,18 +59,20 @@ document.addEventListener("partials:ready", function () {
       '<div class="gb-grp"><span class="gb-lbl">Tự luyện</span><div class="gb-chips">' + chips(tl) + "</div></div>";
   }
 
+  // Mỗi bước là một ô kiểu Jupyter notebook: In [n]: bên trái, nội dung bên phải
   function step(n, title, body, cls) {
-    return '<section class="step gb-step' + (cls ? " " + cls : "") + '" id="gb-s' + n + '"><div class="rail"><div class="num">' + n + '</div></div><div class="step-b"><h3>' + title + "</h3>" + body + "</div></section>";
+    return '<section class="nb-cell gb-step' + (cls ? " " + cls : "") + '" id="gb-s' + n + '"><div class="nb-p" aria-hidden="true">In&nbsp;[' + n + ']:</div><div class="nb-in"><h3><span class="nb-hash">##</span> ' + title + "</h3>" + body + "</div></section>";
   }
   function ul(list) { return '<ul class="gb-ul">' + list.map(function (x) { return "<li>" + rich(x) + "</li>"; }).join("") + "</ul>"; }
   function box(label, text) { return '<div class="gb-io"><span>' + label + "</span><pre>" + esc(text) + "</pre></div>"; }
 
   function renderBai(b) {
-    var h = '<header class="gb-head"><div class="gb-kick"><span class="mono">Bài ' + b.id + "</span><span>" + esc(b.chu_de) + "</span>" +
+    var h = '<div class="nb-bar"><span class="nb-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="nb-file">Bai' + b.id + '.ipynb</span><span class="nb-menu" aria-hidden="true">File · Edit · View · Run</span><span class="nb-k">Python 3 <i aria-hidden="true"></i></span></div>';
+    h += '<header class="gb-head nb-md"><div class="gb-kick"><span class="mono">Bài ' + b.id + "</span><span>" + esc(b.chu_de) + "</span>" +
       (b.tu_luyen ? '<span class="gb-tag">Tự luyện</span>' : '<span class="gb-tag on">Trên lớp</span>') + "</div><h3>" + esc(b.ten) + "</h3></header>";
     h += '<nav class="gb-jump" aria-label="Các bước">' + ["Đọc đề", "Input / Output", "Sơ đồ khối", "Mã giả", "Hàm sử dụng"].concat(CODE ? ["Code mẫu"] : [])
       .map(function (t, i) { return '<a href="' + location.pathname + '#gb-s' + (i + 1) + '" data-jump="gb-s' + (i + 1) + '"><b>' + (i + 1) + "</b>" + t + "</a>"; }).join("") + "</nav>";
-    var s = '<div class="steps">';
+    var s = '<div class="nb-cells">';
     s += step(1, "Đọc đề", '<blockquote class="gb-de">' + rich(b.de) + "</blockquote>" +
       (b.ghi_chu ? '<p class="note">' + rich(b.ghi_chu) + "</p>" : "") + '<h4>Ý tưởng giải</h4>' + ul(b.y_tuong));
     var io = '<div class="gb-iog"><div class="gb-card"><h4>Input</h4>' + ul(b.input) + '</div><div class="gb-card"><h4>Output</h4>' + ul(b.output) + "</div></div>";
@@ -82,12 +84,12 @@ document.addEventListener("partials:ready", function () {
     s += step(2, "Xác định Input / Output", io);
     s += step(3, "Sơ đồ khối", '<div class="gb-legend"><span class="lg-t">Bắt đầu / Kết thúc</span><span class="lg-io">Nhập / Xuất</span><span class="lg-p">Xử lý</span><span class="lg-d">Điều kiện</span><span class="lg-s">Nhóm lệnh / gọi hàm</span></div>' +
       '<div class="gb-flow" id="gb-flow"><p class="gb-load">Đang tải sơ đồ…</p></div>' + (b.flow_notes && b.flow_notes.length ? ul(b.flow_notes) : ""));
-    s += step(4, "Mã giả", '<div class="editor gb-pseudo"><div class="term-bar"><i></i><i></i><i></i><span>ma-gia · bài ' + b.id + "</span></div><pre>" + pseudo(b.ma_gia) + "</pre></div>");
+    s += step(4, "Mã giả", '<div class="editor gb-pseudo"><pre>' + pseudo(b.ma_gia) + "</pre></div>");
     s += step(5, "Hàm / cú pháp sử dụng", '<div class="gb-fn" role="table"><div class="gb-fn-h" role="row"><span role="columnheader">Hàm / cú pháp</span><span role="columnheader">Dùng để</span></div>' +
       b.ham.map(function (r) { return '<div role="row"><span role="cell"><code>' + esc(r[0]) + '</code></span><span role="cell">' + esc(r[1]) + "</span></div>"; }).join("") + "</div>");
     var c = CODE && CODE[b.id];
     if (c) {
-      var t = '<div class="editor gb-code"><div class="term-bar"><i></i><i></i><i></i><span>' + esc(c.file) + '</span><button type="button" class="gb-copy" data-copy="code">Copy code</button></div><pre>' + py(c.code) + "</pre></div>";
+      var t = '<div class="editor gb-code"><div class="term-bar"><span>' + esc(c.file) + '</span><button type="button" class="gb-copy" data-copy="code">Copy code</button></div><pre>' + py(c.code) + "</pre></div>";
       if (c.tests && c.tests.length) {
         t += '<h4>Test case (' + c.tests.length + ")</h4><div class=\"gb-tests\"><div class=\"gb-tr gb-th\"><span>#</span><span>Input</span><span>Output</span></div>" + c.tests.map(function (x, i) {
           var inp = "";
@@ -109,7 +111,7 @@ document.addEventListener("partials:ready", function () {
     var foot = '<div class="gb-foot">' + (CODE ? "" : '<p class="gb-tip"><b>Bước tiếp theo:</b> tự viết code từ mã giả, chạy thử với ví dụ ở bước 2 và với dữ liệu đặc biệt (rỗng, một phần tử, trùng nhau).</p>') +
       '<div class="gb-nav">' + (prev ? '<button type="button" data-id="' + prev.id + '">← Bài ' + prev.id + "</button>" : "<span></span>") +
       (next ? '<button type="button" data-id="' + next.id + '">Bài ' + next.id + " →</button>" : "") + "</div></div>";
-    $("gb-bai").innerHTML = h + s + foot;
+    $("gb-bai").innerHTML = '<div class="nb">' + h + s + "</div>" + foot;
     loadFlow(b);
     if (c) $("gb-bai").querySelector('[data-copy="code"]').addEventListener("click", function (e) {
       var btn = e.currentTarget;

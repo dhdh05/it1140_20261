@@ -14,7 +14,7 @@
   function render() {
     var mssv = val("f-mssv", "2026188888").replace(/\s/g, "");
     var name = camel(el["f-name"].value) || "PhungThanhDo";
-    var lop = val("f-lop", "768072").replace(/\s/g, "");
+    var lop = val("f-lop", "123456").replace(/\s/g, "");
     var tuan = String(parseInt(val("f-tuan", "8").replace(/\D/g, ""), 10) || 8);
     var bc = val("f-bc", "1").replace(/\D/g, "") || "1";
     bc = bc.length < 2 ? ("0" + bc) : bc;
@@ -29,7 +29,9 @@
       var row = document.createElement("div"); row.className = "row";
       var ic = document.createElement("span"); ic.className = "ficon " + pair[0]; ic.textContent = pair[0] === "doc" ? "DOC" : pair[0].toUpperCase();
       var t = document.createElement("span"); t.className = "mono"; t.textContent = n;
-      row.appendChild(ic); row.appendChild(t); out.appendChild(row);
+      var cp = document.createElement("button"); cp.type = "button"; cp.className = "row-copy"; cp.textContent = "Sao chép";
+      cp.setAttribute("aria-label", "Sao chép tên file");
+      row.appendChild(ic); row.appendChild(t); row.appendChild(cp); out.appendChild(row);
     });
   }
   // Chặn sao chép/cắt tên file đã tạo (chỉ trong #out, ô nhập vẫn dùng bình thường)
@@ -42,6 +44,20 @@
         if (sel && sel.rangeCount && sel.containsNode(out, true) && !(document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))) e.preventDefault();
       }
     });
+  });
+  // Nút "Sao chép": không chép tên file thật, chỉ chép dòng chữ đùa để nhắc tự gõ tên
+  var JOKE = "tugodihehehe";
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.focus(); ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  out.addEventListener("click", function (e) {
+    var b = e.target.closest(".row-copy"); if (!b) return;
+    var done = function () { b.textContent = "Đã sao chép"; b.classList.add("done"); setTimeout(function () { b.textContent = "Sao chép"; b.classList.remove("done"); }, 1500); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(JOKE).then(done, function () { fallbackCopy(JOKE); done(); });
+    else { fallbackCopy(JOKE); done(); }
   });
   ids.forEach(function (id) { el[id].addEventListener("input", render); });
   render();

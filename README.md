@@ -4,7 +4,7 @@ Trang tĩnh: nội quy lớp học, hướng dẫn nộp báo cáo thực hành,
 
 ```
 index.html        trang công khai cho sinh viên: 01 Nội quy, 02 Nộp báo cáo, 03 Giải bài thực hành, 04 Tham khảo
-admin/index.html  trang GV/TA (khoá bằng Cloudflare Access): thêm bước 6 code mẫu + test và tab Chấm điểm
+admin/index.html  trang GV/TA (nút Admin ở góc trang chính, cần mật khẩu): thêm bước 6 code mẫu + test và tab Chấm điểm
 sections/         nội dung từng phần, mỗi phần một file
   noi-quy.html                 tab Nội quy lớp học
   nop-bao-cao/0-...6-...html   tab Nộp báo cáo
@@ -22,7 +22,8 @@ img/so-do/        sơ đồ khối (SVG) từng bài
 img/ket-qua/      ảnh kết quả mong đợi buổi 5
 admin/            CHỈ GV/TA
   sections/cham-diem.html, css/07-cham-diem.css, js/cham-diem/*   công cụ chấm điểm
-  js/giai-bai/code-bth0x.js   code mẫu + test case từng bài
+  js/giai-bai/code.enc.js     code mẫu + test case, ĐÃ MÃ HOÁ bằng mật khẩu admin
+  js/gate.js, css/00-gate.css màn hình nhập mật khẩu
 _headers          admin/ không cho máy tìm kiếm lưu, không cache
 robots.txt        chặn máy tìm kiếm vào /admin/
 ```
@@ -31,11 +32,11 @@ Sửa nội dung: mở file tương ứng trong `sections/`, tìm đoạn chữ 
 
 Chạy thử trên máy: trang ghép nội dung bằng `fetch`, nên không mở trực tiếp file `index.html` được. Chạy `python -m http.server` trong thư mục này rồi mở http://localhost:8000 (admin: http://localhost:8000/admin/).
 
-Bảo mật code mẫu: code mẫu chỉ nằm trong `admin/`. Thư mục này được khoá bằng Cloudflare Access (đăng nhập bằng mã OTP gửi về email), nên công cụ chấm điểm không còn mật khẩu riêng. Repo GitHub phải để **Private**, nếu không ai cũng đọc được code trong `admin/` trên GitHub.
+Bảo mật code mẫu: trang admin hỏi mật khẩu. Code mẫu chỉ được lưu ở dạng mã hoá (AES-GCM, khoá sinh từ mật khẩu bằng PBKDF2-SHA256), nên dù repo public hay ai mở thẳng file `admin/js/giai-bai/code.enc.js` cũng không đọc được nếu không có mật khẩu. Phần chấm điểm chỉ bị ẩn sau màn hình mật khẩu, không mã hoá.
 
 Sửa mức trừ điểm: sửa cả bảng trong `sections/nop-bao-cao/5-tieu-chi-cham-diem.html` và `admin/js/cham-diem/data.js`.
 
-Sửa bài giải: sửa trực tiếp `js/giai-bai/bth0x.js` (công khai) hoặc `admin/js/giai-bai/code-bth0x.js` (code mẫu). Sơ đồ khối là file SVG trong `img/so-do/`.
+Sửa bài giải: sửa trực tiếp `js/giai-bai/bth0x.js` (công khai). Code mẫu đã mã hoá nên phải sửa ở bộ công cụ sinh dữ liệu rồi chạy lại `build.py` và `encrypt_admin.py`. Sơ đồ khối là file SVG trong `img/so-do/`.
 
 Ngày cập nhật nằm ở cuối `index.html`.
 

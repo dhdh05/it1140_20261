@@ -1,0 +1,11 @@
+/* Màn hình nhập mật khẩu trang admin */
+body.locked > :not(#admin-gate) { display: none !important; }
+#admin-gate { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; background: var(--ink); }
+#admin-gate form { width: 100%; max-width: 360px; background: var(--ink-2); border: 1px solid var(--ink-line); border-radius: 14px; padding: 28px 24px; color: var(--ink-fg); }
+#admin-gate h1 { font-family: var(--font-display); font-size: 1.5rem; margin: 0 0 4px; }
+#admin-gate p { color: var(--ink-muted); margin: 0 0 18px; font-size: .95rem; }
+#admin-gate input { width: 100%; box-sizing: border-box; font: inherit; font-family: var(--font-mono); padding: 10px 12px; border-radius: 8px; border: 1px solid var(--ink-line); background: var(--ink); color: var(--ink-fg); }
+#admin-gate input:focus { outline: 2px solid var(--py); outline-offset: 1px; }
+#admin-gate button { margin-top: 12px; width: 100%; font: inherit; font-weight: 700; padding: 10px; border: 0; border-radius: 8px; background: var(--py); color: var(--py-ink); cursor: pointer; }
+#admin-gate .msg { min-height: 1.3em; margin: 10px 0 0; color: #ff9b92; font-size: .9rem; }
+#admin-gate a { display: inline-block; margin-top: 14px; color: var(--ink-muted); font-size: .9rem; }

@@ -19,8 +19,19 @@
   <link rel="stylesheet" href="css/06-polish.css">
   <link rel="stylesheet" href="css/07-giai-bai.css">
   <link rel="stylesheet" href="admin/css/07-cham-diem.css">
+  <link rel="stylesheet" href="admin/css/00-gate.css">
 </head>
-<body>
+<body class="locked">
+<div id="admin-gate">
+  <form id="gate-form" autocomplete="off">
+    <h1>Trang GV/TA</h1>
+    <p>Nhập mật khẩu để xem code mẫu và công cụ chấm điểm.</p>
+    <input id="gate-pw" type="password" aria-label="Mật khẩu" placeholder="Mật khẩu">
+    <button type="submit">Mở khoá</button>
+    <p class="msg" id="gate-msg" aria-live="polite"></p>
+    <a href="./">← Về trang chính</a>
+  </form>
+</div>
 <header class="hero gutter">
   <div class="col hero-grid">
     <div>
@@ -95,10 +106,8 @@
 <script src="js/giai-bai/bth03.js"></script>
 <script src="js/giai-bai/bth04.js"></script>
 <script src="js/giai-bai/bth05.js"></script>
-<script src="admin/js/giai-bai/code-bth03.js"></script>
-<script src="admin/js/giai-bai/code-bth04.js"></script>
-<script src="admin/js/giai-bai/code-bth05.js"></script>
+<script src="admin/js/giai-bai/code.enc.js"></script>
 <script src="js/giai-bai/app.js"></script>
-<script src="js/include.js"></script>
+<script src="admin/js/gate.js"></script>
 </body>
 </html>

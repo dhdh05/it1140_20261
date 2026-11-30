@@ -61,4 +61,35 @@
   });
   ids.forEach(function (id) { el[id].addEventListener("input", render); });
   render();
+
+  // Khóa công cụ vào chiều thứ 2 hằng tuần, 12:00–18:00 giờ Việt Nam (UTC+7),
+  // tính theo giờ VN dù máy người xem đặt múi giờ nào. Trang /admin/ không bị khóa.
+  var gen = out.closest(".gen");
+  var fields = gen.querySelector(".gen-fields");
+  var head = gen.querySelector(".gen-head span");
+  var headText = head ? head.textContent : "";
+  var note = document.createElement("p"); note.className = "gen-locked"; note.hidden = true;
+  note.innerHTML = "Công cụ tạo tên file <b>tạm khóa vào chiều thứ 2 (12:00–18:00)</b>. Hãy tự đặt tên theo quy tắc và ví dụ ở trên.";
+  gen.querySelector(".gen-body").insertBefore(note, fields);
+  var isAdmin = /\/admin(\/|$)/.test(location.pathname);
+  function lockedNow() {
+    if (isAdmin) return false;
+    var vn = new Date(Date.now() + 7 * 3600 * 1000); // đọc bằng getUTC* = giờ VN
+    var h = vn.getUTCHours();
+    return vn.getUTCDay() === 1 && h >= 12 && h < 18;
+  }
+  var wasLocked = null;
+  function applyLock() {
+    var lk = lockedNow();
+    if (lk === wasLocked) return;
+    wasLocked = lk;
+    gen.classList.toggle("is-locked", lk);
+    fields.hidden = lk; out.hidden = lk; note.hidden = !lk;
+    if (head) head.textContent = lk ? "Tạm khóa đến 18:00 hôm nay." : headText;
+    if (lk) { ids.forEach(function (id) { el[id].value = ""; }); out.innerHTML = ""; }
+    else render();
+  }
+  applyLock();
+  setInterval(applyLock, 30000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) applyLock(); });
 })();

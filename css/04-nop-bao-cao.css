@@ -65,3 +65,7 @@ figcaption { font-size: 13px; color: var(--muted); }
 .muted { color: var(--muted); font-size: 15px; }
 footer.end { border-top: 1px solid var(--line); padding-block: 18px 28px; color: var(--muted); font-size: 13px; }
 
+
+/* Khóa tạo tên file chiều thứ 2 */
+.gen [hidden] { display: none !important; }
+.gen-locked { margin: 0; padding: 12px 14px; border: 1px dashed var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); font-size: 14.5px; line-height: 1.5; }

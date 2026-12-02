@@ -1,7 +1,7 @@
 // Thống kê lỗi hay gặp từng buổi thực hành, gộp từ bảng điểm 4 lớp (chỉ số đếm, không có thông tin cá nhân, lớp được đánh số 1–4).
 // Sinh tự động bằng danh_gia.py từ bảng điểm; dùng phản hồi của lần chấm đầu.
 window.DANH_GIA = {
- "cap_nhat": "23/11/2026",
+ "cap_nhat": "02/12/2026",
  "loai": [
   {
    "id": "img",
@@ -122,7 +122,7 @@ window.DANH_GIA = {
     "da_nop": 27,
     "tb": 7.35,
     "dat": 11,
-    "muon": 6,
+    "muon": 11,
     "cong": 12,
     "loi": {
      "img": 2,
@@ -147,19 +147,19 @@ window.DANH_GIA = {
    },
    "4": {
     "si_so": 37,
-    "da_nop": 28,
-    "tb": 7.57,
+    "da_nop": 29,
+    "tb": 7.53,
     "dat": 13,
-    "muon": 1,
-    "cong": 9,
+    "muon": 10,
+    "cong": 10,
     "loi": {
-     "img": 0,
+     "img": 1,
      "hf": 2,
      "nosys": 2,
      "pre": 0,
      "half": 7,
      "fmt": 0,
-     "name": 3,
+     "name": 4,
      "debai": 5,
      "thieubt": 0,
      "link": 2,
@@ -167,7 +167,7 @@ window.DANH_GIA = {
     },
     "hist": [
      1,
-     7,
+     8,
      7,
      10,
      3
@@ -229,6 +229,62 @@ window.DANH_GIA = {
      6,
      7,
      3
+    ]
+   },
+   "3": {
+    "si_so": 36,
+    "da_nop": 32,
+    "tb": 7.47,
+    "dat": 12,
+    "muon": 2,
+    "cong": 16,
+    "loi": {
+     "img": 23,
+     "hf": 5,
+     "nosys": 1,
+     "pre": 0,
+     "half": 5,
+     "fmt": 2,
+     "name": 4,
+     "debai": 3,
+     "thieubt": 2,
+     "link": 0,
+     "mucluc": 9
+    },
+    "hist": [
+     2,
+     9,
+     9,
+     7,
+     5
+    ]
+   },
+   "4": {
+    "si_so": 37,
+    "da_nop": 29,
+    "tb": 7.5,
+    "dat": 13,
+    "muon": 0,
+    "cong": 21,
+    "loi": {
+     "img": 26,
+     "hf": 7,
+     "nosys": 4,
+     "pre": 0,
+     "half": 4,
+     "fmt": 4,
+     "name": 3,
+     "debai": 10,
+     "thieubt": 3,
+     "link": 0,
+     "mucluc": 6
+    },
+    "hist": [
+     4,
+     4,
+     8,
+     8,
+     5
     ]
    }
   }

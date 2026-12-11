@@ -183,6 +183,9 @@ document.addEventListener("partials:ready", () => {
     toast("Sẵn sàng chấm bài tiếp theo");
   }
   $("cd-reset").addEventListener("click", reset);
+  // không nộp bài: copy sẵn "KHÔNG NỘP BÀI" + điểm 0, dán vào Teams là điền đủ 2 ô
+  $("cd-nonop").addEventListener("click", () =>
+    copy("KHÔNG NỘP BÀI\n\nĐiểm: 0/10", "Đã copy: KHÔNG NỘP BÀI, 0 điểm", "<p>KHÔNG NỘP BÀI</p><p><b>Điểm: 0/10</b></p>"));
   document.addEventListener("keydown", e => {
     if (e.key !== "Escape" || $("p-cham-diem").hidden || $("cd-body").hidden) return;      // chỉ khi đang ở tab Chấm điểm và đã mở khoá
     if (e.target.closest("input[type=number], select, textarea")) return;

@@ -150,6 +150,11 @@ document.addEventListener("partials:ready", () => {
     return out + (inList ? "</ul>" : "");
   }
   $("cd-copynote").addEventListener("click", () => { const t = $("cd-note").value; copy(t, "Đã copy phản hồi", toHtml(t)); });
+  // nhận xét + dòng "Điểm: x/10" cuối cùng; script Teams (admin/teams-dien-diem.user.js) tách ra điền 2 ô
+  $("cd-copyall").addEventListener("click", () => {
+    const r = update(), t = $("cd-note").value.replace(/\s+$/, ""), d = `Điểm: ${num(r.final)}/10`;
+    copy(`${t}\n\n${d}`, `Đã copy nhận xét + điểm ${num(r.final)}`, toHtml(t) + `<p><b>${d}</b></p>`);
+  });
 
   function reset() {
     m = { ex: {} }; renderAll();

@@ -63,7 +63,15 @@ document.addEventListener("partials:ready", () => {
       ? `Bài tự luyện ${ex.join(", ")} có dấu hiệu lạm dụng AI nên không được cộng điểm.`
       : `Bài tự luyện được cộng: ${ex.join(", ")} (+${num(r.cong)}).`);
     if (!L.length) L.push("Báo cáo đạt yêu cầu.");
-    return L;
+    return punct(L);
+  }
+  /* Dòng "- ..." thêm ";" ở cuối, dòng cuối của mỗi danh sách thêm "." (để dán vào Teams vẫn dễ đọc khi mất gạch đầu dòng) */
+  function punct(L) {
+    return L.map((l, i) => {
+      if (!l.startsWith("- ")) return l;
+      const t = l.replace(/[\s.;,]+$/, "");
+      return t + ((L[i + 1] || "").startsWith("- ") ? ";" : ".");
+    });
   }
   function syncAll() {
     const n = buoi.ex.filter(([k]) => m.ex[k]).length;

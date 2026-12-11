@@ -1,8 +1,9 @@
 // ==UserScript==
 // @name         IT1140 - Dán nhận xét + điểm vào Teams
 // @namespace    it1140-20261
-// @version      1.1
+// @version      1.3
 // @description  Trên trang chấm bài của Teams (web): bấm vào ô Feedback rồi Ctrl+V nội dung copy từ nút "Copy nhận xét + điểm" -> tự điền nhận xét vào Feedback và điểm vào ô Points.
+// @match        https://assignments.edu.cloud.microsoft/*
 // @match        *://*.onenote.com/*
 // @match        *://*.microsoft.com/*
 // @match        *://*.cloud.microsoft/*
@@ -34,32 +35,40 @@
   const visible = el => !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
   const label = el => [el.getAttribute("aria-label"), el.getAttribute("placeholder"), el.name, el.id,
     el.getAttribute("aria-labelledby") && el.getAttribute("aria-labelledby").split(/\s+/)
-      .map(id => (document.getElementById(id) || {}).textContent).join(" ")].join(" ");
+      .map(id => (document.getElementById(id) || {}).textContent).join(" ")].filter(Boolean).join(" ");
 
-  /* Tìm ô Points: ưu tiên ô có nhãn "point/điểm", sau đó ô nằm cạnh chữ "/ 10". */
+  /* Tìm ô Points: ưu tiên ô nằm ngay cạnh chữ "/ 10", rồi ô có nhãn bắt đầu bằng Points/Điểm,
+     cuối cùng là ô nhập đầu tiên nằm sau ô Feedback. */
+  function nearSlash(i) {
+    for (let p = i.parentElement, d = 0; p && d < 3; p = p.parentElement, d++)
+      if (/\/\s*\d+/.test(p.textContent) && p.textContent.length < 40) return true;
+    return false;
+  }
   function findPoints(editor) {
-    const inputs = [...document.querySelectorAll("input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=search])")]
-      .filter(i => visible(i) && !i.disabled && !i.readOnly);
-    let hit = inputs.find(i => /point|điểm|grade|score/i.test(label(i)));
-    if (!hit) hit = inputs.find(i => {
-      for (let p = i.parentElement, d = 0; p && d < 3; p = p.parentElement, d++)
-        if (/\/\s*\d+/.test(p.textContent) && p.textContent.length < 60) return true;
-      return false;
-    });
-    if (!hit && editor) {               // ô nhập đầu tiên nằm sau ô Feedback
-      hit = inputs.find(i => editor.compareDocumentPosition(i) & Node.DOCUMENT_POSITION_FOLLOWING);
-    }
-    return hit || null;
+    const inputs = [...document.querySelectorAll("input")]
+      .filter(i => /^(text|number|tel|)$/i.test(i.getAttribute("type") || "") && visible(i) && !i.disabled && !i.readOnly
+        && i.getAttribute("role") !== "combobox" && !(editor && editor.contains(i)));
+    const after = i => !editor || (editor.compareDocumentPosition(i) & Node.DOCUMENT_POSITION_FOLLOWING);
+    return inputs.find(i => after(i) && nearSlash(i))
+      || inputs.find(i => after(i) && /^\s*(points?|điểm)\b/i.test(label(i)))
+      || inputs.find(nearSlash)
+      || inputs.find(after) || null;
   }
 
+  /* Điền như người gõ (insertText) để React nhận; nếu không được thì dùng setter gốc + sự kiện input. */
   function setValue(input, v) {
-    const proto = input instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
-    const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
     input.focus();
-    setter.call(input, v);
-    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.select && input.select();
+    let ok = false;
+    try { ok = document.execCommand("insertText", false, v) && input.value === v; } catch (err) {}
+    if (!ok) {
+      const proto = input instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+      Object.getOwnPropertyDescriptor(proto, "value").set.call(input, v);
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    }
     input.dispatchEvent(new Event("change", { bubbles: true }));
-    input.blur();
+    input.dispatchEvent(new FocusEvent("blur"));
+    input.dispatchEvent(new FocusEvent("focusout", { bubbles: true }));
   }
 
   function toast(msg, bad) {
@@ -80,7 +89,31 @@
   }, true);
   console.log("[IT1140] script dán điểm đã chạy trong", location.host);
 
+  /* Teams bật Trusted Types nên insertHTML có thể bị chặn: cho chính trình soạn thảo xử lý
+     một lần dán giả (chỉ chứa nhận xét), nếu nó không nhận thì mới tự chèn. */
+  let busy = false;
+  function insertRich(editor, note) {
+    editor.focus();
+    try {
+      const dt = new DataTransfer();
+      dt.setData("text/plain", note);
+      dt.setData("text/html", toHtml(note));
+      busy = true;
+      const ev = new ClipboardEvent("paste", { clipboardData: dt, bubbles: true, cancelable: true, composed: true });
+      editor.dispatchEvent(ev);
+      busy = false;
+      if (ev.defaultPrevented) return;                // trình soạn thảo đã tự dán
+    } catch (err) { busy = false; }
+    try { if (document.execCommand("insertHTML", false, toHtml(note))) return; } catch (err) {}
+    const lines = note.split("\n");                   // phương án cuối: chèn chữ thuần từng dòng
+    lines.forEach((l, i) => {
+      document.execCommand("insertText", false, l);
+      if (i < lines.length - 1) document.execCommand("insertParagraph");
+    });
+  }
+
   window.addEventListener("paste", e => {
+    if (busy) return;
     const text = (e.clipboardData && e.clipboardData.getData("text/plain") || "").replace(/\r\n?/g, "\n");
     const m = text.match(MARK);
     if (!m) return;                                     // không phải nội dung từ trang chấm điểm
@@ -95,10 +128,16 @@
     let top = editor;                                   // lấy khung soạn thảo ngoài cùng
     while (top.parentElement && top.parentElement.isContentEditable) top = top.parentElement;
     if (editor.tagName === "TEXTAREA") setValue(editor, note);
-    else if (!document.execCommand("insertHTML", false, toHtml(note))) document.execCommand("insertText", false, note);
+    else insertRich(editor, note);
 
     const pts = findPoints(top);
-    if (pts) { setValue(pts, score); toast(`Đã điền nhận xét và điểm ${score}/10`); }
+    if (pts) {
+      setValue(pts, score);
+      const name = (pts.getAttribute("aria-label") || pts.getAttribute("placeholder") || pts.name || "ô nhập").slice(0, 30);
+      if (pts.value === score) toast(`Đã điền nhận xét và điểm ${score}/10`);
+      else toast(`Đã dán nhận xét. Điền điểm vào "${name}" không được, bạn gõ tay ${score}`, true);
+      console.log("[IT1140] ô điểm:", pts, "giá trị:", pts.value);
+    }
     else toast(`Đã dán nhận xét. Không tìm thấy ô Points, bạn gõ tay ${score}`, true);
   }, true);
 })();

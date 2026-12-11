@@ -1,16 +1,18 @@
 // ==UserScript==
 // @name         IT1140 - Dán nhận xét + điểm vào Teams
 // @namespace    it1140-20261
-// @version      1.0
+// @version      1.1
 // @description  Trên trang chấm bài của Teams (web): bấm vào ô Feedback rồi Ctrl+V nội dung copy từ nút "Copy nhận xét + điểm" -> tự điền nhận xét vào Feedback và điểm vào ô Points.
-// @match        https://assignments.onenote.com/*
-// @match        https://*.assignments.onenote.com/*
-// @match        https://teams.microsoft.com/*
-// @match        https://teams.cloud.microsoft/*
-// @match        https://*.teams.microsoft.com/*
-// @match        https://*.officeapps.live.com/*
+// @match        *://*.onenote.com/*
+// @match        *://*.microsoft.com/*
+// @match        *://*.cloud.microsoft/*
+// @match        *://*.office.com/*
+// @match        *://*.office365.com/*
+// @match        *://*.microsoft365.com/*
+// @match        *://*.officeapps.live.com/*
+// @match        *://*.live.com/*
 // @grant        none
-// @run-at       document-idle
+// @run-at       document-start
 // ==/UserScript==
 
 /* Teams mở phần Bài tập trong một khung (iframe) riêng, nên script chạy trong mọi khung.
@@ -69,22 +71,33 @@
     setTimeout(() => t.remove(), 2600);
   }
 
-  document.addEventListener("paste", e => {
+  /* Dấu hiệu nhận biết: lần đầu bấm vào một ô soạn thảo trong khung này thì báo script đã chạy */
+  let greeted = false;
+  window.addEventListener("focusin", e => {
+    if (greeted) return;
+    const el = e.composedPath()[0];
+    if (el && el.nodeType === 1 && el.isContentEditable) { greeted = true; toast("Script IT1140 đã sẵn sàng, Ctrl+V để điền"); }
+  }, true);
+  console.log("[IT1140] script dán điểm đã chạy trong", location.host);
+
+  window.addEventListener("paste", e => {
     const text = (e.clipboardData && e.clipboardData.getData("text/plain") || "").replace(/\r\n?/g, "\n");
     const m = text.match(MARK);
     if (!m) return;                                     // không phải nội dung từ trang chấm điểm
-    const target = e.target.nodeType === 1 ? e.target : e.target.parentElement;
-    const editor = target && target.closest("[contenteditable=''], [contenteditable=true], textarea");
+    const editor = e.composedPath().find(n => n.nodeType === 1 &&
+      (n.isContentEditable || n.tagName === "TEXTAREA"));
     if (!editor) return;                                // dán vào ô điểm hoặc chỗ khác: để mặc định
     e.preventDefault();
     e.stopImmediatePropagation();
 
     const note = text.slice(0, m.index).replace(/\s+$/, "");
     const score = m[1].replace(",", ".");
+    let top = editor;                                   // lấy khung soạn thảo ngoài cùng
+    while (top.parentElement && top.parentElement.isContentEditable) top = top.parentElement;
     if (editor.tagName === "TEXTAREA") setValue(editor, note);
     else if (!document.execCommand("insertHTML", false, toHtml(note))) document.execCommand("insertText", false, note);
 
-    const pts = findPoints(editor);
+    const pts = findPoints(top);
     if (pts) { setValue(pts, score); toast(`Đã điền nhận xét và điểm ${score}/10`); }
     else toast(`Đã dán nhận xét. Không tìm thấy ô Points, bạn gõ tay ${score}`, true);
   }, true);

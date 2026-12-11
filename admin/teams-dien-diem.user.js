@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         IT1140 - Dán nhận xét + điểm vào Teams
 // @namespace    it1140-20261
-// @version      1.3
+// @version      1.4
 // @description  Trên trang chấm bài của Teams (web): bấm vào ô Feedback rồi Ctrl+V nội dung copy từ nút "Copy nhận xét + điểm" -> tự điền nhận xét vào Feedback và điểm vào ô Points.
 // @match        https://assignments.edu.cloud.microsoft/*
 // @match        *://*.onenote.com/*
@@ -44,15 +44,26 @@
       if (/\/\s*\d+/.test(p.textContent) && p.textContent.length < 40) return true;
     return false;
   }
+  /* Ô thật sự nhìn thấy và nằm trên cùng (không bị che): loại các ô Points của danh sách phía sau. */
+  function onTop(i) {
+    const r = i.getBoundingClientRect();
+    if (r.width < 4 || r.height < 4 || r.bottom < 0 || r.top > innerHeight) return false;
+    const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    return !!hit && (hit === i || i.contains(hit) || hit.contains(i));
+  }
   function findPoints(editor) {
     const inputs = [...document.querySelectorAll("input")]
-      .filter(i => /^(text|number|tel|)$/i.test(i.getAttribute("type") || "") && visible(i) && !i.disabled && !i.readOnly
-        && i.getAttribute("role") !== "combobox" && !(editor && editor.contains(i)));
-    const after = i => !editor || (editor.compareDocumentPosition(i) & Node.DOCUMENT_POSITION_FOLLOWING);
-    return inputs.find(i => after(i) && nearSlash(i))
-      || inputs.find(i => after(i) && /^\s*(points?|điểm)\b/i.test(label(i)))
-      || inputs.find(nearSlash)
-      || inputs.find(after) || null;
+      .filter(i => /^(text|number|tel|)$/i.test(i.getAttribute("type") || "") && !i.disabled && !i.readOnly
+        && i.getAttribute("role") !== "combobox" && !(editor && editor.contains(i)) && onTop(i));
+    if (editor) {                       // ô gần nhất nằm bên dưới ô Feedback, cùng cột
+      const e = editor.getBoundingClientRect();
+      const below = inputs.filter(i => {
+        const r = i.getBoundingClientRect();
+        return r.top >= e.bottom - 4 && r.left < e.right && r.right > e.left;
+      }).sort((x, y) => x.getBoundingClientRect().top - y.getBoundingClientRect().top);
+      if (below.length) return below[0];
+    }
+    return inputs.find(nearSlash) || inputs.find(i => /^\s*(points?|điểm)\b/i.test(label(i))) || null;
   }
 
   /* Điền như người gõ (insertText) để React nhận; nếu không được thì dùng setter gốc + sự kiện input. */

@@ -106,3 +106,7 @@
 .cd-ex-ns input { width: 13px !important; height: 13px !important; margin: 0; accent-color: #d9534f; }
 .cd-ex-ns:has(input:checked) { color: #d9534f; border-color: #d9534f; }
 .cd-ex:has(input[data-ns]:checked) .cd-ex-name, .cd-ex:has(input[data-ns]:checked) .cd-ex-num { text-decoration: line-through; opacity: .7; }
+
+/* nút "Không nộp bài": tách xa các nút khác và tô đỏ viền nét đứt để khỏi bấm nhầm */
+#cd-nonop { margin: 26px 0 14px; border: 1.5px dashed #d9534f; color: #d9534f; background: transparent; }
+#cd-nonop:hover { background: rgba(217, 83, 79, .12); border-color: #d9534f; }

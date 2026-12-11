@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         IT1140 - Dán nhận xét + điểm vào Teams
 // @namespace    it1140-20261
-// @version      1.4
+// @version      1.6
 // @description  Trên trang chấm bài của Teams (web): bấm vào ô Feedback rồi Ctrl+V nội dung copy từ nút "Copy nhận xét + điểm" -> tự điền nhận xét vào Feedback và điểm vào ô Points.
 // @match        https://assignments.edu.cloud.microsoft/*
 // @match        *://*.onenote.com/*

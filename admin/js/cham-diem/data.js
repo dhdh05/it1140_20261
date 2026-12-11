@@ -2,8 +2,8 @@
    Muốn thêm/sửa bài tự luyện thì sửa ở đây. */
 const ERRORS = [
   { id: "hf",    label: "Header/footer không đạt yêu cầu",        kind: "err",  key: "hf",   fb: "Header/footer không đạt yêu cầu" },
-  { id: "img1",  label: "Căn chỉnh hình ảnh trong báo cáo không khoa học từ 3 bài trở lên", kind: "err", key: "img1", group: "img" },
-  { id: "img",   label: "Căn chỉnh hình ảnh trong báo cáo không khoa học ở 1–2 bài", kind: "err",  key: "img", group: "img" },
+  { id: "img1",  label: "Căn chỉnh hình ảnh trong báo cáo không khoa học từ 4 bài trở lên", kind: "err", key: "img1", group: "img" },
+  { id: "img",   label: "Căn chỉnh hình ảnh trong báo cáo không khoa học ở 1–3 bài", kind: "err",  key: "img", group: "img" },
   { id: "code",  label: "Nội dung code không đúng yêu cầu",       kind: "err",  key: "code" },
   { id: "pre",   label: "Ảnh chạy trên hệ thống chỉ bấm Only precheck (không bấm Chọn)", kind: "err", key: "pre", fb: "Ảnh chạy hệ thống chỉ bấm Only precheck, không bấm Chọn" },
   { id: "fmt",   label: "File nộp ngang hàng với file .zip không phải .pdf (ví dụ nộp .docx, sai định dạng)", kind: "err", key: "fmt", fb: "File nộp ngang hàng với file .zip không phải .pdf, sai định dạng" },
@@ -46,8 +46,8 @@ const DEFAULT_SETTINGS = {
 const SETTING_FIELDS = [
   ["base",  "Điểm tối đa khi chỉ làm bài trên lớp"],
   ["hf",    "Trừ: Header/footer không đạt yêu cầu"],
-  ["img1",  "Trừ: Căn chỉnh hình ảnh không khoa học từ 3 bài"],
-  ["img",   "Trừ: Căn chỉnh hình ảnh không khoa học 1–2 bài"],
+  ["img1",  "Trừ: Căn chỉnh hình ảnh không khoa học từ 4 bài"],
+  ["img",   "Trừ: Căn chỉnh hình ảnh không khoa học 1–3 bài"],
   ["code",  "Trừ: Nội dung code không đúng yêu cầu"],
   ["pre",   "Trừ: Chỉ bấm Only precheck"],
   ["fmt",   "Trừ: File nộp ngang hàng .zip không phải .pdf"],

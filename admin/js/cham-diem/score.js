@@ -1,6 +1,6 @@
 /* Tính điểm cho 1 sinh viên trong 1 buổi. Trả về { tru, cong, final, flag } */
 function computeScore(m, buoi, st) {
-  const n = buoi.ex.filter(([k]) => m.ex && m.ex[k]).length;
+  const n = buoi.ex.filter(([k]) => m.ex && m.ex[k] && !(m.ns && m.ns[k])).length;   // thiếu ảnh chạy: không cộng
   const tru = ERRORS.filter(e => e.key && m[e.id]).reduce((s, e) => s + Number(st[e.key] || 0), 0);
   const cong = m.ai ? 0 : n * Number(st.bonus || 0);
   if (m.cheat) return { tru, cong, final: 0, flag: "Gian lận → 0 điểm" };

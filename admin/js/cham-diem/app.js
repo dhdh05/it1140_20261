@@ -12,7 +12,7 @@ document.addEventListener("partials:ready", () => {
   try { Object.assign(settings, JSON.parse(localStorage.getItem(SKEY)) || {}); } catch (e) {}
   let buoi = BUOI[0];
   try { buoi = BUOI.find(b => b.id === localStorage.getItem("it1140-tinhdiem-tab")) || buoi; } catch (e) {}
-  let m = { ex: {} };
+  let m = { ex: {}, ns: {} };
 
   function toast(msg) {
     const t = $("cd-toast"); t.textContent = msg; t.hidden = false;
@@ -38,8 +38,15 @@ document.addEventListener("partials:ready", () => {
     $("cd-topic").textContent = buoi.title;
     $("cd-exlist").innerHTML = buoi.ex.map(([k, t]) =>
       `<label class="cd-ex"><input type="checkbox" data-ex="${k}"${m.ex[k] ? " checked" : ""}>
-        <span class="cd-ex-num">${k}</span><span class="cd-ex-name">${t}</span></label>`).join("");
+        <span class="cd-ex-num">${k}</span><span class="cd-ex-name">${t}</span><span class="cd-ex-ns" title="Thiếu ảnh chạy trên IDE/hệ thống: không cộng điểm"><input type="checkbox" data-ns="${k}"${m.ns[k] ? " checked" : ""}>thiếu ảnh</span></label>`).join("");
   }
+  document.addEventListener("click", e => {
+    const sp = e.target.closest(".cd-ex-ns");
+    if (!sp || e.target.matches("input")) return;
+    e.preventDefault();
+    const cb = sp.querySelector("input"); cb.checked = !cb.checked;
+    cb.dispatchEvent(new Event("change", { bubbles: true }));
+  });
   function renderSettings() {
     $("cd-settings").innerHTML = SETTING_FIELDS.map(([k, label]) =>
       `<label><span>${label}</span><input type="number" step="0.05" min="0" data-k="${k}" value="${settings[k] ?? ""}"></label>`).join("") +
@@ -58,10 +65,12 @@ document.addEventListener("partials:ready", () => {
       errs.forEach(e => L.push(`- ${e.fb || e.label} (−${num(settings[e.key])})`));
     }
     if (m.half) L.push("- Thiếu 1 trong 2 file (.pdf/.zip) nên chỉ được nửa số điểm.");
-    const ex = buoi.ex.filter(([k]) => m.ex[k]).map(([k]) => k);
+    const ns = buoi.ex.filter(([k]) => m.ns[k]).map(([k]) => k);
+    const ex = buoi.ex.filter(([k]) => m.ex[k] && !m.ns[k]).map(([k]) => k);
     if (ex.length) L.push(m.ai
       ? `Bài tự luyện ${ex.join(", ")} có dấu hiệu lạm dụng AI nên không được cộng điểm.`
       : `Bài tự luyện được cộng: ${ex.join(", ")} (+${num(r.cong)}).`);
+    if (ns.length) L.push(`Bài tự luyện ${ns.join(", ")} thiếu ảnh chạy trên IDE/hệ thống nên không được cộng điểm.`);
     if (!L.length) L.push("Báo cáo đạt yêu cầu.");
     return punct(L);
   }
@@ -100,7 +109,7 @@ document.addEventListener("partials:ready", () => {
     const b = e.target.closest("[data-b]"); if (!b) return;
     buoi = BUOI.find(x => x.id === b.dataset.b);
     try { localStorage.setItem("it1140-tinhdiem-tab", buoi.id); } catch (err) {}
-    m = { ex: {} };                    // đổi buổi = chấm bài mới
+    m = { ex: {}, ns: {} };                    // đổi buổi = chấm bài mới
     renderAll();
   });
   document.querySelector(".cd-main").addEventListener("change", e => {
@@ -113,9 +122,13 @@ document.addEventListener("partials:ready", () => {
         if (o !== t) { o.checked = false; m[o.dataset.f] = false; }
       });
     }
-    else if (t.dataset.ex) m.ex[t.dataset.ex] = t.checked;
+    else if (t.dataset.ns) {                       // thiếu ảnh => bài đó coi như có làm nhưng không cộng
+      m.ns[t.dataset.ns] = t.checked;
+      if (t.checked) { m.ex[t.dataset.ns] = true; t.closest("label").querySelector("[data-ex]").checked = true; }
+    }
+    else if (t.dataset.ex) { m.ex[t.dataset.ex] = t.checked; if (!t.checked && m.ns[t.dataset.ex]) { m.ns[t.dataset.ex] = false; renderEx(); } }
     else if (t.id === "cd-ai") m.ai = t.checked;
-    else if (t.id === "cd-exall") { buoi.ex.forEach(([k]) => (m.ex[k] = t.checked)); renderEx(); }
+    else if (t.id === "cd-exall") { buoi.ex.forEach(([k]) => { m.ex[k] = t.checked; if (!t.checked) m.ns[k] = false; }); renderEx(); }
     else return;
     update();
   });
@@ -165,7 +178,7 @@ document.addEventListener("partials:ready", () => {
   });
 
   function reset() {
-    m = { ex: {} }; renderAll();
+    m = { ex: {}, ns: {} }; renderAll();
     $("p-cham-diem").scrollIntoView({ behavior: "smooth", block: "start" });
     toast("Sẵn sàng chấm bài tiếp theo");
   }

@@ -46,7 +46,7 @@
 .cd-ex input { margin: 0; width: 16px; height: 16px; accent-color: var(--ok); flex: none; }
 .cd-ex-num { font: 700 13px var(--font-mono); color: var(--ok); flex: none; }
 .cd-ex-name { font-size: 13.5px; line-height: 1.3; }
-.cd-ex:has(input:checked) { background: var(--ok-soft); border-color: var(--ok); }
+.cd-ex:has(input[data-ex]:checked) { background: var(--ok-soft); border-color: var(--ok); }
 .cd-ex.cd-all { margin: 0 0 8px; border-style: dashed; width: fit-content; padding-right: 14px; }
 
 /* thẻ điểm */
@@ -98,3 +98,11 @@
 .cd-lock input { flex: 1; min-width: 0; font: 15px var(--font-body); color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
 .cd-lock input:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
 .cd-lock-err { color: var(--warn); font-size: 14px; font-weight: 600; }
+
+/* nút "thiếu ảnh" trong từng bài tự luyện: bài đó không được cộng */
+.cd-ex:has(.cd-ex-ns) { flex-wrap: wrap; row-gap: 4px; }
+.cd-ex:has(.cd-ex-ns) .cd-ex-name { flex: 1 1 calc(100% - 70px); }
+.cd-ex-ns { margin-left: 24px; display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--muted); white-space: nowrap; cursor: pointer; padding: 2px 6px; border-radius: 6px; border: 1px solid transparent; }
+.cd-ex-ns input { width: 13px !important; height: 13px !important; margin: 0; accent-color: #d9534f; }
+.cd-ex-ns:has(input:checked) { color: #d9534f; border-color: #d9534f; }
+.cd-ex:has(input[data-ns]:checked) .cd-ex-name, .cd-ex:has(input[data-ns]:checked) .cd-ex-num { text-decoration: line-through; opacity: .7; }

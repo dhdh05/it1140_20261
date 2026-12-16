@@ -6,6 +6,7 @@ document.addEventListener("partials:ready", () => {
   /* Tab nằm trong /admin/ (đã khoá bằng Cloudflare Access) nên không cần mật khẩu riêng */
 
   const num = x => String(Math.round(x * 100) / 100);
+  const roundUp = x => Math.ceil(x * 2 - 1e-9) / 2;          // làm tròn lên bội 0.5: 8.25 → 8.5, 8.75 → 9
   const SKEY = "it1140-tinhdiem-settings";
 
   let settings = { ...DEFAULT_SETTINGS };
@@ -93,6 +94,7 @@ document.addEventListener("partials:ready", () => {
     const r = computeScore(m, buoi, settings);
     $("cd-buoi").textContent = buoi.id;
     $("cd-final").textContent = num(r.final);
+    $("cd-round").textContent = num(roundUp(r.final));
     $("cd-tru").textContent = r.tru ? "−" + num(r.tru) : "0";
     $("cd-cong").textContent = r.cong ? "+" + num(r.cong) : "0";
     $("cd-flag").textContent = r.flag;
@@ -159,6 +161,7 @@ document.addEventListener("partials:ready", () => {
     }
     toast(msg);
   }
+  $("cd-copyround").addEventListener("click", () => { const v = num(roundUp(update().final)); copy(v, `Đã copy điểm làm tròn ${v}`); });
   $("cd-copyscore").addEventListener("click", () => { const r = update(); copy(num(r.final), `Đã copy điểm ${num(r.final)}`); });
   // copy kèm HTML để Teams hiện dấu đầu dòng và xuống dòng đúng
   function toHtml(text) {
@@ -173,8 +176,8 @@ document.addEventListener("partials:ready", () => {
   $("cd-copynote").addEventListener("click", () => { const t = $("cd-note").value; copy(t, "Đã copy phản hồi", toHtml(t)); });
   // nhận xét + dòng "Điểm: x/10" cuối cùng; script Teams (admin/teams-dien-diem.user.js) tách ra điền 2 ô
   $("cd-copyall").addEventListener("click", () => {
-    const r = update(), t = $("cd-note").value.replace(/\s+$/, ""), d = `Điểm: ${num(r.final)}/10`;
-    copy(`${t}\n\n${d}`, `Đã copy nhận xét + điểm ${num(r.final)}`, toHtml(t) + `<p><b>${d}</b></p>`);
+    const r = update(), t = $("cd-note").value.replace(/\s+$/, ""), d = `Điểm: ${num(roundUp(r.final))}/10`;
+    copy(`${t}\n\n${d}`, `Đã copy nhận xét + điểm ${num(roundUp(r.final))}`, toHtml(t) + `<p><b>${d}</b></p>`);
   });
 
   function reset() {

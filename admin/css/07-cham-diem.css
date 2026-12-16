@@ -110,3 +110,12 @@
 /* nút "Không nộp bài": tách xa các nút khác và tô đỏ viền nét đứt để khỏi bấm nhầm */
 #cd-nonop { margin: 26px 0 14px; border: 1.5px dashed #d9534f; color: #d9534f; background: transparent; }
 #cd-nonop:hover { background: rgba(217, 83, 79, .12); border-color: #d9534f; }
+
+/* ô điểm làm tròn cạnh ô điểm gốc */
+.cd-finals { display: flex; gap: 14px; align-items: baseline; margin-bottom: 14px; }
+.cd-finals .cd-final { margin-bottom: 0; gap: 4px; }
+.cd-finals .cd-final span { min-width: 0; font-size: 32px; padding: 8px 10px; }
+.cd-finals .cd-final small { font-size: 15px; }
+.cd-round span { color: var(--accent); }
+.cd-round small { font-size: 12px !important; }
+.cd-field .cd-btn + .cd-btn { margin-left: 6px; }
